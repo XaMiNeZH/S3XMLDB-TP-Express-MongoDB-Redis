@@ -1,0 +1,23 @@
+### Vérification de santé de l'API
+GET http://localhost:3000/health
+
+### Importer les produits depuis DummyJSON vers MongoDB (GET ou POST)
+POST http://localhost:3000/seed/products
+
+### Deuxième import (idempotent : les produits existants ne sont pas dupliqués)
+GET http://localhost:3000/seed/products
+
+### Récupérer les 10 premiers produits (1er appel : MISS, 2e appel : HIT)
+GET http://localhost:3000/products?limit=10&skip=0
+
+### Page suivante (clé de cache différente : MISS puis HIT)
+GET http://localhost:3000/products?limit=10&skip=10
+
+### Paramètres par défaut (limit=30, skip=0)
+GET http://localhost:3000/products
+
+### Produit individuel (également mis en cache car l'URL commence par /products)
+GET http://localhost:3000/products/1
+
+### Paramètre invalide (400 Bad Request)
+GET http://localhost:3000/products?limit=abc&skip=0
